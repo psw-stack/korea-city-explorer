@@ -19,7 +19,8 @@ registerCity({
       "author": "Mobius6",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Busan_Station_20200523_001.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Busan_Station_20200523_001.jpg",
+      "topic": "도시철도와 시내버스"
     },
     "industry": {
       "title": "File:Busan-port-from-Busan-tower-2.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Bergmann from jawp",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-      "link": "https://commons.wikimedia.org/wiki/File:Busan-port-from-Busan-tower-2.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Busan-port-from-Busan-tower-2.jpg",
+      "topic": "항만 물류"
+    },
+    "features": {
+      "topic": "감천문화마을",
+      "title": "File:Gamcheon Colored Houses, Busan, Korea.jpg",
+      "caption": "부산 감천문화마을의 산비탈을 따라 늘어선 집",
+      "file": "busan-features.webp",
+      "author": "Ken Eckert",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Gamcheon_Colored_Houses,_Busan,_Korea.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "큰 배에 화물을 싣고 내리려면 어떤 일을 맡은 사람이 함께해야 할까요?",
     "해운대와 을숙도에서 가족이 할 수 있는 활동은 어떻게 다를까요?",
     "항구와 바다가 가까운 점은 부산 시민의 일과 여가에 각각 어떤 영향을 줄까요?"
+  ],
+  "quiz": [
+    {
+      "question": "부산역에서 학교나 집이 있는 여러 동네로 이동할 때 이어서 이용할 수 있는 교통수단은 무엇일까요?",
+      "options": [
+        "국제여객선",
+        "고속철도",
+        "도시철도와 시내버스"
+      ],
+      "answer": 2,
+      "explanation": "부산역 주변에서 도시철도나 시내버스를 타고 부산의 다른 곳으로 갈 수 있어요."
+    },
+    {
+      "question": "부산항에서 컨테이너를 다루는 사람이 주로 하는 일은 무엇일까요?",
+      "options": [
+        "크레인으로 컨테이너를 배와 부두 사이로 옮겨요.",
+        "도시철도에서 출입문이 열리는지 확인해요.",
+        "영화 촬영에서 인물에게 조명을 비춰요."
+      ],
+      "answer": 0,
+      "explanation": "항만 물류에는 배로 온 물건을 내리고, 옮기고, 다시 싣는 일이 포함돼요."
+    },
+    {
+      "question": "감천문화마을의 집들이 층층이 보이는 것은 무엇과 관계가 있을까요?",
+      "options": [
+        "깊은 바다의 물때에 맞춰 지었기 때문에",
+        "산비탈의 높낮이를 따라 집과 골목을 만들었기 때문에",
+        "넓고 평평한 모래사장에 집을 지었기 때문에"
+      ],
+      "answer": 1,
+      "explanation": "감천문화마을은 산비탈을 따라 골목과 집이 놓여 있어요."
+    }
   ]
 });

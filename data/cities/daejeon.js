@@ -19,7 +19,8 @@ registerCity({
       "author": "hyolee2",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Daejeon_Station_2017.JPG"
+      "link": "https://commons.wikimedia.org/wiki/File:Daejeon_Station_2017.JPG",
+      "topic": "대전역과 서대전역"
     },
     "industry": {
       "title": "File:IBS–KAIST Campus Building.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Rickinasia",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:IBS%E2%80%93KAIST_Campus_Building.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:IBS%E2%80%93KAIST_Campus_Building.jpg",
+      "topic": "과학 연구와 기술 개발"
+    },
+    "features": {
+      "topic": "한밭수목원",
+      "title": "File:Lydon daejeon-arboretum-lake-2.jpg",
+      "caption": "대전 한밭수목원",
+      "file": "daejeon-features.webp",
+      "author": "Pmlydon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Lydon_daejeon-arboretum-lake-2.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "위성을 안전하게 만들려면 연구원과 기술자가 어떤 일을 함께해야 할까요?",
     "도심 가까이에 수목원과 과학관이 있으면 가족들은 주말을 어떻게 보낼까요?",
     "연구 기관이나 대학이 가까운 곳에 모여 있으면 주변 일터에는 어떤 영향이 있을까요?"
+  ],
+  "quiz": [
+    {
+      "question": "대전에서 경부선 고속철도를 타고 부산 방향으로 가려면 어느 역으로 가는 것이 알맞을까요?",
+      "options": [
+        "조치원역",
+        "대전역",
+        "서대전역"
+      ],
+      "answer": 1,
+      "explanation": "대전역에서는 부산 쪽과 서울 쪽을 잇는 경부선 고속철도를 이용할 수 있어요."
+    },
+    {
+      "question": "대덕연구개발특구에서 대학과 연구소가 가까이 모이면 어떤 점이 좋을까요?",
+      "options": [
+        "연구에 필요한 장비와 지식을 나누기 쉬워요.",
+        "해안에서 잡은 생선을 시장으로 바로 옮기기 쉬워요.",
+        "컨테이너를 부두에서 배에 싣기 쉬워요."
+      ],
+      "answer": 0,
+      "explanation": "연구 시설과 인력이 가까이 있어 함께 실험하고 새 기술을 개발하기 좋아요."
+    },
+    {
+      "question": "세계박람회가 열렸던 대전의 모습을 떠올릴 수 있는 건축물은 무엇일까요?",
+      "options": [
+        "첨성대",
+        "광주송정역",
+        "엑스포과학공원의 한빛탑"
+      ],
+      "answer": 2,
+      "explanation": "한빛탑은 1993년 대전 세계박람회가 열렸던 때를 보여 주는 장소 가운데 하나예요."
+    }
   ]
 });

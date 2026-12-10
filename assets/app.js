@@ -1,5 +1,6 @@
 'use strict';
-const { cities, regions, mapCredit, populationSource, photo } = window.catalog;
+const { cities, regions, mapCredit, populationSource, finalQuiz } = window.catalog;
+const quiz = window.cityQuiz;
 const cityById = new Map(cities.map(city => [city.id, city]));
 const main = document.querySelector('main');
 const topButton = document.getElementById('top');
@@ -25,7 +26,8 @@ const jump = [
  ['transport','교통','rail'],
  ['industry','산업','work'],
  ['features','도시의 특징','hill'],
- ['questions','생각해 보기','idea']
+ ['questions','생각해 보기','idea'],
+ ['city-quiz','도시 퀴즈','compass']
 ];
 const cityHref = city => '#city/'+city.id;
 const region = id => regions.find(item => item.id === id);
@@ -35,13 +37,16 @@ function credit(image){
 }
 function figure(image, className, priority = false){
  if(!image)return '';
- return '<figure class="'+className+'"><img src="images/'+esc(image.file)+'" alt="'+esc(image.caption)+'" '+(priority?'fetchpriority="high"':'loading="lazy"')+' decoding="async"><figcaption><strong>'+esc(image.caption)+'</strong><span>'+credit(image)+'</span></figcaption></figure>';
+ return '<figure class="'+className+'"><img src="images/'+esc(image.file)+'" alt="'+esc(image.caption)+'" '+(priority?'fetchpriority="high"':'loading="lazy"')+' decoding="async"><figcaption><strong>'+esc(image.caption)+'</strong></figcaption></figure>';
 }
 function cityList(filter = ''){
  return regions.map(group=>{
   const matching = cities.filter(city=>city.region===group.id && (city.name+' '+city.full).includes(filter));
   if(!matching.length)return '';
-  return '<div class="region-row" data-region="'+group.id+'"><h3><i></i>'+group.name+'</h3><div class="city-list">'+matching.map(city=>'<a href="'+cityHref(city)+'">'+city.name+'</a>').join('')+'</div></div>';
+  return '<div class="region-row" data-region="'+group.id+'"><h3><i></i>'+group.name+'</h3><div class="city-list">'+matching.map(city=>{
+   const done = quiz.completed.has(city.id);
+   return '<a href="'+cityHref(city)+'"'+(done?' class="completed" aria-label="'+city.name+' 탐구 완료"':'')+'>'+city.name+(done?'<span aria-hidden="true">✓</span>':'')+'</a>';
+  }).join('')+'</div></div>';
  }).join('');
 }
 function mapView(){
@@ -55,13 +60,22 @@ function mapView(){
  <div class="north" aria-hidden="true"><b>북</b>${icon('compass')}</div>
  <svg class="map-marks" viewBox="0 0 760 680" aria-hidden="true">${marks}</svg>${labels}</div>
  </div>
- <div class="map-foot"><span class="tap-tip">옆으로 밀어 지도 전체를 볼 수 있어요.</span><span>점은 도시 중심의 위치예요.</span>${external(mapCredit,'지도 자료')}</div>
+ <div class="map-foot"><span class="tap-tip">옆으로 밀어 지도 전체를 볼 수 있어요.</span><span>점은 도시 중심의 위치예요.</span></div>
+ </section>`;
+}
+function progressCard(link=true){
+ const complete = quiz.completed.size;
+ return `<section class="journey-card" aria-label="탐구 진행 상황">
+  <div class="journey-head"><h2>${icon('compass')} 나의 도시 탐구</h2><strong>${complete} / ${cities.length}곳</strong></div>
+  <progress max="${cities.length}" value="${complete}" aria-label="도시 퀴즈 완료 수"></progress>
+  <p>${complete===cities.length?'모든 도시의 퀴즈를 마쳤어요.':'도시를 조사하고 세 문제를 풀면 한 곳을 완료해요.'}</p>
+  ${link?'<a class="primary-btn" href="#final">마지막 퀴즈</a>':''}
  </section>`;
 }
 function renderHome(){
  document.title = '우리나라 도시 탐구 여행';
  main.innerHTML = `<div class="wrap home">
- <section class="home-intro"><div><p class="eyebrow">${icon('compass')} 초등 사회 · 다양한 환경과 삶의 모습</p><h1>우리나라 도시<br class="mobile-break"> 탐구 여행<span>.</span></h1><p>지도를 따라 22개 도시를 만나고, 그곳 사람들의 삶을 살펴봐요.</p></div>
+ <section class="home-intro"><div><p class="eyebrow">${icon('compass')} 초등 사회 · 다양한 환경과 삶의 모습</p><h1>우리나라 도시<br class="mobile-break"> 탐구 여행<span>.</span></h1><p>지도에서 ${cities.length}개 도시를 살펴보고, 도시마다 세 문제를 풀어 봐요.</p></div>
  <a class="intro-link" href="#regions">${icon('grid')} 도시 목록 보기</a></section>
  <div class="home-layout">${mapView()}
  <aside class="side">
@@ -70,8 +84,10 @@ function renderHome(){
  <form class="search" role="search"><label class="sr" for="city-search">도시 이름 검색</label>${icon('search')}<input id="city-search" type="search" placeholder="서울, 제주처럼 검색해요" autocomplete="off"><button type="submit">검색</button></form>
  <p id="result-count" class="sr" role="status"></p><div id="region-results" class="regions">${cityList()}</div>
  </section>
- <section class="guide"><div class="guide-text">${icon('pin')}<h2>어떤 도시를 탐구하고 싶나요?</h2><p>지도에서 도시를 선택해 보세요!</p></div>${figure(photo,'guide-photo')}</section>
- </aside></div></div>`;
+ ${progressCard()}
+ </aside></div>
+ <details class="sources-disclosure"><summary>지도 자료 출처</summary><div>${external(mapCredit,'지도 원본')}</div></details>
+ </div>`;
  const input = document.getElementById('city-search');
  input.addEventListener('input', ()=>{
   const query = input.value.replace(/\s/g,'');
@@ -89,8 +105,20 @@ function renderHome(){
  const scroller=document.querySelector('.map-scroll');
  scroller.scrollLeft=(scroller.scrollWidth-scroller.clientWidth)/2;
 }
-function renderItems(items){
- return items.map(({ title, text, source, label })=>'<article class="fact"><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p><div class="source">'+external(source,label||'자료 출처')+'</div></article>').join('');
+function renderItems(items, photo){
+ return '<div class="fact-list">'+items.map(({ title, text })=>{
+  const hasPhoto = photo?.topic === title;
+  return '<article class="fact'+(hasPhoto?' illustrated':'')+'"><div><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p></div>'+(hasPhoto?figure(photo,'section-photo'):'')+'</article>';
+ }).join('')+'</div>';
+}
+function showSources(data){
+ const links = new Map([[populationSource,'행정안전부 주민등록 인구통계']]);
+ if(data.introSource)links.set(data.introSource,'도시 소개 자료');
+ for(const item of [...data.transport,...data.industry,...data.features])if(item.source)links.set(item.source,item.label||'자료 원본');
+ return `<details class="sources-disclosure"><summary>자료와 사진 출처</summary><div>
+  <h3>자료</h3><ul>${[...links].map(([url,label])=>'<li>'+external(url,label)+'</li>').join('')}</ul>
+  <h3>사진</h3><ul>${Object.values(data.photos).filter(Boolean).map(image=>'<li>'+esc(image.caption)+' · '+credit(image)+'</li>').join('')}</ul>
+ </div></details>`;
 }
 let requestId = 0;
 const loaded = new Map();
@@ -99,7 +127,7 @@ function loadCity(id){
  if(loaded.has(id))return Promise.resolve(loaded.get(id));
  return new Promise((resolve,reject)=>{
   const script=document.createElement('script');
-  script.src='data/cities/'+id+'.js';
+  script.src='data/cities/'+id+'.js?v=2';
   script.onload=()=>{script.remove();loaded.has(id)?resolve(loaded.get(id)):reject(new Error('자료가 비어 있어요.'));};
   script.onerror=()=>{script.remove();reject(new Error('도시 자료를 불러오지 못했어요.'));};
   document.head.append(script);
@@ -116,19 +144,25 @@ async function renderCity(city, version, anchor){
  main.innerHTML=`<div class="wrap detail">
  <nav class="breadcrumb" aria-label="현재 위치"><a href="#home">탐구 지도</a>${icon('chevron')}<a href="#regions">${group.name}</a>${icon('chevron')}<span>${city.name}</span></nav>
  <section class="city-hero">
- <div class="city-intro"><p class="eyebrow">${icon('pin')} ${esc(group.name)} · ${esc(city.full)}</p><h1>${city.name}</h1><p>${esc(city.intro)}</p>${data.introSource?'<p class="source">'+external(data.introSource,'도시 소개 출처')+'</p>':''}</div>
+ <div class="city-intro"><p class="eyebrow">${icon('pin')} ${esc(group.name)} · ${esc(city.full)}</p><h1>${city.name}</h1><p>${esc(city.intro)}</p><a class="intro-link city-quiz-link" href="${cityHref(city)}/city-quiz">${icon('idea')} 도시 퀴즈 3문제</a></div>
  ${figure(data.photos.hero,'hero-photo',true)}</section>
  <nav class="jump" aria-label="도시 자료 바로 가기">${jump.map(([id,title,symbol])=>'<a data-section="'+id+'" href="'+cityHref(city)+'/'+id+'">'+icon(symbol)+title+'</a>').join('')}</nav>
  <div class="detail-body">
  ${section('population','인구','people',`<div class="pop-panel"><div class="pop-number"><p>주민등록인구</p><strong>${numeral.format(data.population)}<small>명</small></strong></div>
  <div class="pop-explain"><strong>약 ${numeral.format(Math.round(data.population/10000))}만 명</strong><p>${esc(window.catalog.period)} 말 기준 · 주민등록 기준이며 외국인은 제외해요.</p>
- ${data.populationNote?'<p>'+esc(data.populationNote)+'</p>':''}<div class="source">${external(populationSource,'행정안전부 주민등록 인구통계')}</div></div></div>`)}
- ${section('transport','교통','rail','<div class="facts-with-photo"><div class="fact-list">'+renderItems(data.transport)+'</div>'+figure(data.photos.transport,'section-photo')+'</div>')}
- ${section('industry','산업','work','<div class="facts-with-photo"><div class="fact-list">'+renderItems(data.industry)+'</div>'+figure(data.photos.industry,'section-photo')+'</div>')}
- ${section('features','도시의 특징','hill','<div class="feature-list">'+renderItems(data.features)+'</div>')}
+ ${data.populationNote?'<p>'+esc(data.populationNote)+'</p>':''}</div></div>`)}
+ ${section('transport','교통','rail',renderItems(data.transport,data.photos.transport))}
+ ${section('industry','산업','work',renderItems(data.industry,data.photos.industry))}
+ ${section('features','도시의 특징','hill',renderItems(data.features,data.photos.features))}
  ${section('questions','생각해 보기','idea','<div class="question-panel"><p>위에서 읽은 자료에서 단서를 찾아요. 생각한 까닭을 조사한 사실과 함께 적어 보세요.</p><ol>'+data.questions.map(question=>'<li>'+esc(question)+'</li>').join('')+'</ol></div>')}
- <div class="detail-actions"><a href="#home" class="secondary-btn">${icon('map')} 메인 지도로 돌아가기</a><a href="#regions" class="primary-btn">${icon('compass')} 다른 도시 탐구하기</a></div>
+ ${section('city-quiz',city.name+' 퀴즈','compass',`<div class="quiz-intro"><p>세 문제에 모두 답하고 확인을 눌러요. 잘 모르겠다면 위 자료에서 단서를 찾아보세요.</p><p id="city-done" class="city-done" ${quiz.completed.has(city.id)?'':'hidden'}>✓ 이 도시의 탐구를 완료했어요.</p></div>${quiz.form(data.quiz,'정답 확인',esc)}`)}
+ <div class="detail-actions"><a href="#home" class="secondary-btn">${icon('map')} 메인 지도로 돌아가기</a><a href="#regions" class="secondary-btn">${icon('compass')} 다른 도시 탐구하기</a><a href="#final" class="primary-btn">마지막 퀴즈</a></div>
+ ${showSources(data)}
  </div></div>`;
+ quiz.bind(main.querySelector('.quiz-form'), data.quiz, ()=>{
+  quiz.complete(city.id);
+  main.querySelector('#city-done').hidden = false;
+ });
  if(anchor)document.getElementById(anchor)?.scrollIntoView();
  else {window.scrollTo(0,0);main.focus({preventScroll:true});}
  } catch(error){
@@ -136,6 +170,40 @@ async function renderCity(city, version, anchor){
  }
 }
 let activeCity = '';
+function renderFinal(){
+ document.title='마지막 퀴즈 | 우리나라 도시 탐구 여행';
+ const pending = cities.filter(city=>!quiz.completed.has(city.id));
+ main.innerHTML=`<div class="wrap detail final-page"><div class="final-intro">
+  <p class="eyebrow">${icon('compass')} 우리나라 도시 탐구 여행</p>
+  <h1>마지막 퀴즈</h1>
+  <p>도시의 자료를 비교하면서 여섯 문제를 풀어요.</p>
+ </div>
+ ${pending.length ? `<section class="final-pending" aria-labelledby="pending-title">
+ ${progressCard(false)}
+ <h2 id="pending-title">아직 탐구할 도시</h2>
+ <p>아래 도시의 자료를 읽고 도시 퀴즈를 마치면 마지막 퀴즈가 열려요.</p>
+ <div class="city-list">${pending.map(city=>'<a data-region="'+city.region+'" href="'+cityHref(city)+'">'+city.name+'</a>').join('')}</div>
+ </section>` : quiz.form(finalQuiz,'마지막 퀴즈 채점하기',esc)}
+ <div id="certificate-area"></div><div class="detail-actions"><a href="#home" class="secondary-btn">${icon('map')} 탐구 지도로 돌아가기</a></div></div>`;
+ if(pending.length)return;
+ const area = document.getElementById('certificate-area');
+ const showCertificate = (focus=false)=>{
+  if(!area.firstElementChild) {
+   area.innerHTML = quiz.certificateMarkup(esc);
+   if(area.firstElementChild)quiz.bindCertificate(area.firstElementChild);
+  }
+  if(focus) {
+   const heading = area.querySelector('h2');
+   heading.focus({preventScroll:true});
+   heading.scrollIntoView({block:'center'});
+  }
+ };
+ showCertificate();
+ quiz.bind(main.querySelector('.quiz-form'), finalQuiz, ()=>{
+  quiz.finish();
+  showCertificate(true);
+ });
+}
 function route(){
  const hash=location.hash.slice(1);
  const [kind,id,anchor]=hash.split('/');
@@ -147,6 +215,12 @@ function route(){
  const version=++requestId;
  if(city){activeCity=id;renderCity(city,version,anchor);return;}
  activeCity='';
+ if(hash==='final'){
+  renderFinal();
+  window.scrollTo(0,0);
+  main.focus({preventScroll:true});
+  return;
+ }
  if(!document.querySelector('.home'))renderHome();
  if(hash==='regions'){
   document.getElementById('regions').focus({preventScroll:true});

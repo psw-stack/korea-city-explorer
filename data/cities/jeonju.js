@@ -19,7 +19,8 @@ registerCity({
       "author": "Mobius6",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Jeonju_Station_20230408_003.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Jeonju_Station_20230408_003.jpg",
+      "topic": "전주역과 전라선"
     },
     "industry": {
       "title": "File:전주한옥마을 전경.JPG",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Songk1122",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "link": "https://commons.wikimedia.org/wiki/File:%EC%A0%84%EC%A3%BC%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_%EC%A0%84%EA%B2%BD.JPG"
+      "link": "https://commons.wikimedia.org/wiki/File:%EC%A0%84%EC%A3%BC%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_%EC%A0%84%EA%B2%BD.JPG",
+      "topic": "한옥마을 관광과 음식"
+    },
+    "features": {
+      "topic": "경기전",
+      "title": "File:전주 경기전 홍살문 1.jpg",
+      "caption": "전주 경기전",
+      "file": "jeonju-features.webp",
+      "author": "Motoko C. K.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:%EC%A0%84%EC%A3%BC_%EA%B2%BD%EA%B8%B0%EC%A0%84_%ED%99%8D%EC%82%B4%EB%AC%B8_1.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "전주의 한지 장인과 탄소 소재 연구원은 재료를 다루는 일이 어떻게 다를까요?",
     "전주천과 한옥마을 가까이 사는 친구는 주말에 어떤 곳에서 무엇을 할까요?",
     "전통 거리를 찾는 사람이 늘면 주변에서 어떤 일이나 가게가 필요해질까요?"
+  ],
+  "quiz": [
+    {
+      "question": "전주역에서 기차를 타고 여수 쪽으로 갈 때 이용할 수 있는 노선은 무엇일까요?",
+      "options": [
+        "전라선",
+        "경춘선",
+        "동해선 전철"
+      ],
+      "answer": 0,
+      "explanation": "전주역은 전라선에 있고 남원, 여수 등과 연결돼요."
+    },
+    {
+      "question": "전주의 탄소 소재 연구원이 살펴볼 것은 무엇일까요?",
+      "options": [
+        "한옥 지붕의 옛 기와 모양",
+        "탄소섬유가 가벼우면서도 튼튼한지",
+        "전주천의 물고기가 언제 모이는지"
+      ],
+      "answer": 1,
+      "explanation": "탄소 소재 산업에서는 가볍고 튼튼한 재료를 만들고 그 성질을 시험해요."
+    },
+    {
+      "question": "조선을 세운 태조의 초상화와 관계있는 전주의 장소는 어디일까요?",
+      "options": [
+        "전주천",
+        "전주역",
+        "경기전"
+      ],
+      "answer": 2,
+      "explanation": "경기전은 조선을 세운 태조의 초상화를 모시는 곳이에요."
+    }
   ]
 });

@@ -19,7 +19,8 @@ registerCity({
       "author": "Twotwo2019",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Yeosu_Expo_Station_1_in_8.15.2021.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Yeosu_Expo_Station_1_in_8.15.2021.jpg",
+      "topic": "여수엑스포역과 전라선"
     },
     "industry": {
       "title": "File:Expo 2012 Yeosu panoramic view.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Cesarexpo",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Expo_2012_Yeosu_panoramic_view.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Expo_2012_Yeosu_panoramic_view.jpg",
+      "topic": "해양 관광"
+    },
+    "features": {
+      "topic": "진남관",
+      "title": "File:여수진남관.jpg",
+      "caption": "여수 진남관의 목조 건물",
+      "file": "yeosu-features.webp",
+      "author": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:%EC%97%AC%EC%88%98%EC%A7%84%EB%82%A8%EA%B4%80.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "석유화학 공장과 수산물 가공 공장은 바다와 각각 어떻게 연결될까요?",
     "여수 주민은 날씨가 좋은 날 바닷가에서 어떤 여가를 즐길 수 있을까요?",
     "바람이 세고 파도가 높은 날에는 여수 사람들의 이동이나 일에 어떤 영향이 있을까요?"
+  ],
+  "quiz": [
+    {
+      "question": "여수에서 섬으로 가는 날 바람이 몹시 세게 불면 무엇을 먼저 확인하는 것이 좋을까요?",
+      "options": [
+        "시내버스의 요금",
+        "여객선이 예정대로 운항하는지",
+        "기차역의 자전거 보관 위치"
+      ],
+      "answer": 1,
+      "explanation": "파도와 바람은 여객선 운항에 영향을 줄 수 있어요."
+    },
+    {
+      "question": "여수국가산업단지의 석유화학 공장은 주로 무엇을 만들까요?",
+      "options": [
+        "석유를 가공한 플라스틱 등의 재료",
+        "기차역에서 판매할 승차권",
+        "바다에서 건져 올린 수산물"
+      ],
+      "answer": 0,
+      "explanation": "석유화학 공장에서는 석유를 가공해 여러 물건을 만드는 데 필요한 재료를 생산해요."
+    },
+    {
+      "question": "오동도에서 볼 수 있는 것은 무엇일까요?",
+      "options": [
+        "옛 왕의 초상화를 모신 경기전",
+        "빛과 전자 부품을 연구하는 산업단지",
+        "동백나무 숲과 바위가 있는 섬 풍경"
+      ],
+      "answer": 2,
+      "explanation": "오동도에는 동백나무 숲과 해안의 바위를 볼 수 있는 길이 있어요."
+    }
   ]
 });

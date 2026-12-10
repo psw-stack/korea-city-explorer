@@ -19,7 +19,8 @@ registerCity({
       "author": "Mobius6",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Gangneung_Station_20220502_005.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Gangneung_Station_20220502_005.jpg",
+      "topic": "강릉역과 KTX"
     },
     "industry": {
       "title": "File:Anmok beach.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "User:Altostratus",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Anmok_beach.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Anmok_beach.jpg",
+      "topic": "커피와 해변 관광"
+    },
+    "features": {
+      "topic": "오죽헌",
+      "title": "File:Ojukheon sarangchae.jpg",
+      "caption": "강릉 오죽헌",
+      "file": "gangneung-features.webp",
+      "author": "User:Altostratus",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Ojukheon_sarangchae.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "바다 가까이에 있어 생긴 일자리에는 어떤 것이 있을까요?",
     "호수와 해변을 가까이에서 이용할 수 있으면 주민들의 주말 모습은 어떨까요?",
     "단오제를 준비하고 찾아오는 사람이 늘어나는 때에는 어떤 일을 하는 사람이 바빠질까요?"
+  ],
+  "quiz": [
+    {
+      "question": "서울에서 강릉 해변으로 여행할 때 강릉역에 내린 뒤 이어서 이용할 수 있는 것은 무엇일까요?",
+      "options": [
+        "공항철도",
+        "시내버스",
+        "호수의 여객선"
+      ],
+      "answer": 1,
+      "explanation": "강릉의 시내버스는 강릉역에서 도심과 여러 해변을 이어 줘요."
+    },
+    {
+      "question": "주문진항과 주변 시장을 연결하는 생활 모습은 무엇일까요?",
+      "options": [
+        "어업인이 잡은 수산물을 시장에서 손질해 팔아요.",
+        "전지 공장에서 만든 제품을 기차로 날라요.",
+        "연구원이 개발한 의료기기를 병원에 보내요."
+      ],
+      "answer": 0,
+      "explanation": "주문진항에서 들여온 수산물을 가까운 시장에서 손질하거나 팔 수 있어요."
+    },
+    {
+      "question": "신사임당과 율곡 이이의 이야기를 살펴볼 수 있는 옛집은 어디일까요?",
+      "options": [
+        "김유정문학촌",
+        "화성행궁",
+        "오죽헌"
+      ],
+      "answer": 2,
+      "explanation": "오죽헌은 신사임당과 율곡 이이와 관련된 강릉의 옛집이에요."
+    }
   ]
 });

@@ -19,7 +19,8 @@ registerCity({
       "author": "Simply Aviation",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:02-NOV-2023_-_KC910_ICN-ALA_(EI-KEB_-_B767-300)_(03)_(cropped).jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:02-NOV-2023_-_KC910_ICN-ALA_(EI-KEB_-_B767-300)_(03)_(cropped).jpg",
+      "topic": "인천국제공항과 공항철도"
     },
     "industry": {
       "title": "File:20050502 Port of Incheon 010.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Jjw",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:20050502_Port_of_Incheon_010.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:20050502_Port_of_Incheon_010.jpg",
+      "topic": "항만 물류"
+    },
+    "features": {
+      "topic": "개항장 거리",
+      "title": "File:Chinatown, incheon 20230430 002.jpg",
+      "caption": "인천 개항장에 자리한 차이나타운",
+      "file": "incheon-features.webp",
+      "author": "Mobius6",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Chinatown,_incheon_20230430_002.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "컨테이너가 인천항에 도착한 뒤에는 어떤 일을 하는 사람들이 필요할까요?",
     "물이 들어오는 때와 빠지는 때가 갯벌에서 하는 활동에 어떤 영향을 줄까요?",
     "항구와 국제공항이 모두 있는 도시에서 어떤 일거리가 생길 수 있을까요?"
+  ],
+  "quiz": [
+    {
+      "question": "인천 앞바다의 섬으로 여행할 때 주로 이용하는 곳은 어디일까요?",
+      "options": [
+        "인천국제공항",
+        "도시철도 환승역",
+        "인천항 연안여객터미널"
+      ],
+      "answer": 2,
+      "explanation": "연안여객터미널에서 인천 앞바다의 여러 섬으로 가는 배를 탈 수 있어요."
+    },
+    {
+      "question": "인천항에서 물건을 다른 지역으로 보내기 쉽도록 부두와 연결된 것은 무엇일까요?",
+      "options": [
+        "창고와 도로",
+        "갯벌과 산책로",
+        "호수와 공원"
+      ],
+      "answer": 0,
+      "explanation": "컨테이너를 배에서 내린 뒤 창고에 보관하거나 도로를 통해 운반할 수 있어요."
+    },
+    {
+      "question": "인천 해안에서 물이 빠질 때 조개와 게를 살펴볼 수 있는 곳은 어디일까요?",
+      "options": [
+        "공항의 활주로",
+        "서해의 갯벌",
+        "송도 센트럴파크의 물길"
+      ],
+      "answer": 1,
+      "explanation": "바닷물이 빠지면 갯벌이 드러나고, 갯벌에서 조개와 게가 살아가요."
+    }
   ]
 });
