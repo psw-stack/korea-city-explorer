@@ -19,7 +19,8 @@ registerCity({
       "author": "Tomoarai",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Chuncheon_station.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Chuncheon_station.jpg",
+      "topic": "ITX-청춘과 경춘선"
     },
     "industry": {
       "title": "File:Animation Museum of South Korea 02.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Twotwo2019",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Animation_Museum_of_South_Korea_02.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Animation_Museum_of_South_Korea_02.jpg",
+      "topic": "애니메이션과 영상"
+    },
+    "features": {
+      "topic": "소양강댐",
+      "title": "File:Soyang River Dam 231207.jpg",
+      "caption": "춘천 소양강댐과 물길",
+      "file": "chuncheon-features.webp",
+      "author": "Youngjin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Soyang_River_Dam_231207.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "바이오 회사와 애니메이션 회사에서 하는 일에는 어떤 차이가 있을까요?",
     "의암호 주변에 산책길이 있으면 사람들은 여가 시간을 어떻게 보낼까요?",
     "춘천을 찾는 관광객이 늘면 호수 주변이나 도심에서 어떤 일이 필요할까요?"
+  ],
+  "quiz": [
+    {
+      "question": "춘천에서 서울의 용산역으로 가는 열차는 무엇일까요?",
+      "options": [
+        "ITX-청춘",
+        "동해선 전철",
+        "호남선 KTX"
+      ],
+      "answer": 0,
+      "explanation": "ITX-청춘은 경춘선을 이용해 춘천과 서울을 이어요."
+    },
+    {
+      "question": "춘천에서 애니메이션을 만드는 사람은 어떤 일을 할까요?",
+      "options": [
+        "약에 쓸 물질을 연구해요.",
+        "호수 주변의 산책길을 안내해요.",
+        "그림 속 인물이 움직이는 장면을 만들어요."
+      ],
+      "answer": 2,
+      "explanation": "애니메이터는 인물의 모습과 움직임을 만들어 이야기를 표현해요."
+    },
+    {
+      "question": "춘천에서 물을 모아 두는 큰 시설을 직접 보려면 어디로 가면 좋을까요?",
+      "options": [
+        "김유정문학촌",
+        "소양강댐",
+        "애니메이션박물관"
+      ],
+      "answer": 1,
+      "explanation": "소양강댐은 강물을 모아 두는 시설이에요."
+    }
   ]
 });

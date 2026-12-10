@@ -20,7 +20,8 @@ registerCity({
       "author": "Kimhs5400",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Jejuairport2024.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Jejuairport2024.jpg",
+      "topic": "제주국제공항"
     },
     "industry": {
       "title": "File:Haenyo 8101.jpg",
@@ -29,7 +30,18 @@ registerCity({
       "author": "Own work",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Haenyo_8101.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Haenyo_8101.jpg",
+      "topic": "어업과 해녀의 일"
+    },
+    "features": {
+      "topic": "제주목 관아",
+      "title": "File:Gwandeokjeong Pavilion and Jeju Mok Office 2.JPG",
+      "caption": "제주목 관아의 마당과 건물",
+      "file": "jeju-features.webp",
+      "author": "Thddbwnd",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG"
     }
   },
   "transport": [
@@ -97,5 +109,37 @@ registerCity({
     "감귤이 다른 지역의 가게로 가기까지 어떤 일을 하는 사람을 만날까요?",
     "한라산과 바닷가가 가까우면 제주 사람들은 쉬는 날 어디에서 무슨 활동을 할까요?",
     "바람과 파도가 거센 날에는 어업이나 비행기와 배의 이용에 어떤 영향이 있을까요?"
+  ],
+  "quiz": [
+    {
+      "question": "여행을 마치고 제주에서 이용하던 자동차까지 육지로 옮기려면 어디를 먼저 알아보면 좋을까요?",
+      "options": [
+        "한라산의 탐방 안내소",
+        "제주 시내버스 정류장",
+        "제주항의 여객선"
+      ],
+      "answer": 2,
+      "explanation": "제주항에는 차량과 사람을 함께 태워 육지를 오가는 배가 있어요."
+    },
+    {
+      "question": "제주 해녀가 바다에 들어가기 전에 물때와 날씨를 살피는 까닭은 무엇일까요?",
+      "options": [
+        "안전하게 잠수해 수산물을 얻을 수 있는지 확인하려고",
+        "감귤이 잘 익었는지 알아보려고",
+        "버스가 어느 방향으로 가는지 알아보려고"
+      ],
+      "answer": 0,
+      "explanation": "해녀의 일은 직접 바다에 들어가는 일이어서 바다 상태를 확인하는 게 중요해요."
+    },
+    {
+      "question": "제주목 관아를 둘러보면 무엇을 알아볼 수 있을까요?",
+      "options": [
+        "제주국제공항의 항공기 출발 순서",
+        "옛날 제주 지역의 나랏일을 보던 건물과 마당",
+        "한라산 높은 곳에서 자라는 식물의 종류"
+      ],
+      "answer": 1,
+      "explanation": "제주목 관아는 옛날에 제주 지역의 나랏일을 보던 곳이에요."
+    }
   ]
 });

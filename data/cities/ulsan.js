@@ -19,7 +19,8 @@ registerCity({
       "author": "Mobius6",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Ulsan_Station_20221125_001.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Ulsan_Station_20221125_001.jpg",
+      "topic": "울산역의 고속철도"
     },
     "industry": {
       "title": "File:Hyundai heavy industries.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "SarahTz",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Hyundai_heavy_industries.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Hyundai_heavy_industries.jpg",
+      "topic": "조선 산업"
+    },
+    "features": {
+      "topic": "대왕암공원",
+      "title": "File:KU-Dwa2.jpg",
+      "caption": "울산 대왕암공원의 바위 해안",
+      "file": "ulsan-features.webp",
+      "author": "Dittwjfsdgkvkdjg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:KU-Dwa2.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "자동차 공장과 조선소에서는 무슨 일을 하는 사람이 함께 필요할까요?",
     "태화강과 바다 가까이에 사는 사람은 휴일에 어디에서 무엇을 할까요?",
     "바닷가에 공장이 자리한 것은 원료와 제품을 옮기는 일에 어떤 영향을 줄까요?"
+  ],
+  "quiz": [
+    {
+      "question": "울산에서 전철을 타고 부산 쪽으로 가려는 사람은 어디로 가면 좋을까요?",
+      "options": [
+        "태화강역",
+        "울산공항",
+        "울산항"
+      ],
+      "answer": 0,
+      "explanation": "태화강역에서는 부산 방면 동해선 전철을 탈 수 있어요."
+    },
+    {
+      "question": "울산의 조선소가 바닷가에 있으면 어떤 점이 좋을까요?",
+      "options": [
+        "연구소에서 직접 한지를 만들 수 있어요.",
+        "만든 배를 바로 바다에 띄울 수 있어요.",
+        "경부선 고속철도를 바로 탈 수 있어요."
+      ],
+      "answer": 1,
+      "explanation": "큰 배를 만든 뒤 곧바로 바다로 내보낼 수 있는 곳이 편리해요."
+    },
+    {
+      "question": "울산 도심에서 물가를 걸으며 대나무숲을 살펴보기 좋은 곳은 어디일까요?",
+      "options": [
+        "현대중공업 조선소",
+        "울산역",
+        "태화강 국가정원"
+      ],
+      "answer": 2,
+      "explanation": "태화강 국가정원에는 강을 따라 정원과 대나무숲이 있어요."
+    }
   ]
 });

@@ -20,7 +20,8 @@ registerCity({
       "author": "LERK",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Korail-Gwangju-songjeong-station-building-20190521-125416.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Korail-Gwangju-songjeong-station-building-20190521-125416.jpg",
+      "topic": "광주송정역과 고속철도"
     },
     "industry": {
       "title": "File:Asian culture complexp.jpg",
@@ -29,7 +30,18 @@ registerCity({
       "author": "Lain4lest",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Asian_culture_complexp.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Asian_culture_complexp.jpg",
+      "topic": "문화 콘텐츠 제작"
+    },
+    "features": {
+      "topic": "5·18의 역사",
+      "title": "File:20250628 May 18th National Cemetery of Gwangju Jjw 002.png",
+      "caption": "광주의 국립5·18민주묘지",
+      "file": "gwangju-features.webp",
+      "author": "Jjw",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:20250628_May_18th_National_Cemetery_of_Gwangju_Jjw_002.png"
     }
   },
   "transport": [
@@ -103,5 +115,37 @@ registerCity({
     "자동차 한 대를 완성하기 위해 공장과 주변 회사에서는 어떤 일을 나누어 할까요?",
     "무등산과 문화전당은 주민들의 쉬는 날에 어떤 활동을 더해 줄까요?",
     "광주에서 물건을 만드는 기술과 빛을 연구하는 기술은 어떻게 함께 쓰일 수 있을까요?"
+  ],
+  "quiz": [
+    {
+      "question": "다른 도시에서 기차로 광주송정역에 도착한 사람이 광주 도심까지 가려면 무엇으로 갈아탈 수 있을까요?",
+      "options": [
+        "도시철도 1호선",
+        "청주국제공항의 비행기",
+        "인천항의 연안여객선"
+      ],
+      "answer": 0,
+      "explanation": "광주송정역에서는 광주의 도시철도 1호선으로 갈아탈 수 있어요."
+    },
+    {
+      "question": "광주에서 빛을 활용하는 산업과 관계가 깊은 제품은 무엇일까요?",
+      "options": [
+        "종이로 만든 한지",
+        "조선소에서 짓는 화물선",
+        "LED 조명과 빛으로 정보를 보내는 부품"
+      ],
+      "answer": 2,
+      "explanation": "빛을 내거나 보내는 기술은 LED 조명과 통신 부품에 쓰여요."
+    },
+    {
+      "question": "광주의 2026년 11월 인구는 어떤 범위를 합한 값인가요?",
+      "options": [
+        "옛 전라남도의 모든 시와 군",
+        "옛 광주광역시에 해당하는 5개 구",
+        "전남광주통합특별시 전체"
+      ],
+      "answer": 1,
+      "explanation": "이 사이트에서는 같은 도시에 대해 비교할 수 있도록 옛 광주광역시에 해당하는 5개 구를 합산했어요."
+    }
   ]
 });

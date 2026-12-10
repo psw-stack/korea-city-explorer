@@ -19,7 +19,8 @@ registerCity({
       "author": "にのへ",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "link": "https://commons.wikimedia.org/wiki/File:Gyeongju_Station_2025-03.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Gyeongju_Station_2025-03.jpg",
+      "topic": "경주역과 고속철도"
     },
     "industry": {
       "title": "File:Lotus Flower Bridge and Seven Treasure Bridge at Bulguksa in Gyeongju, Korea.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Unknown authorUnknown author",
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "link": "https://commons.wikimedia.org/wiki/File:Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju,_Korea.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju,_Korea.jpg",
+      "topic": "역사 문화 관광"
+    },
+    "features": {
+      "topic": "대릉원",
+      "title": "File:대릉원.jpg",
+      "caption": "경주 대릉원의 신라 무덤",
+      "file": "gyeongju-features.webp",
+      "author": "손묵광",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%EB%A6%89%EC%9B%90.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "역사를 알려 주는 사람과 자동차 부품을 만드는 사람은 각각 어떤 기술을 사용할까요?",
     "신라 유적이 가까이 있는 주민은 친구에게 어떤 장소에서 무엇을 보여 줄 수 있을까요?",
     "울산과 가까운 경주 외동에서는 왜 자동차와 관련된 일이 생겼을까요?"
+  ],
+  "quiz": [
+    {
+      "question": "경주역에 내린 뒤 멀리 떨어진 불국사로 가려면 무엇을 살펴보면 좋을까요?",
+      "options": [
+        "기차가 서울로 떠나는 시간",
+        "경주 시내버스 노선과 정류장",
+        "여객선의 출발 선착장"
+      ],
+      "answer": 1,
+      "explanation": "시내버스는 경주역 주변과 불국사 등 유적이 있는 장소를 이어요."
+    },
+    {
+      "question": "경주 외동에 자동차 부품 공장이 있는 까닭과 관련이 큰 것은 무엇일까요?",
+      "options": [
+        "가까운 울산의 자동차 공장에 부품을 공급하기 좋아서",
+        "태종대에서 관광객이 많이 찾아와서",
+        "한지의 재료가 많이 나와서"
+      ],
+      "answer": 0,
+      "explanation": "울산의 자동차 공장이 가까워 부품을 만들고 옮기기 쉬워요."
+    },
+    {
+      "question": "큰 신라 무덤들이 모여 있고 천마총을 볼 수 있는 곳은 어디일까요?",
+      "options": [
+        "첨성대",
+        "경주역",
+        "대릉원"
+      ],
+      "answer": 2,
+      "explanation": "대릉원에는 잔디로 덮인 신라의 무덤들이 있고, 그중 천마총을 둘러볼 수 있어요."
+    }
   ]
 });

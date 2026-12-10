@@ -19,7 +19,8 @@ registerCity({
       "author": "Minseong Kim",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Osong_Station_North.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Osong_Station_North.jpg",
+      "topic": "오송역과 고속철도"
     },
     "industry": {
       "title": "File:㈜메디톡스 오송3공장.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Medy-Tox Inc.",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:%E3%88%9C%EB%A9%94%EB%94%94%ED%86%A1%EC%8A%A4_%EC%98%A4%EC%86%A13%EA%B3%B5%EC%9E%A5.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:%E3%88%9C%EB%A9%94%EB%94%94%ED%86%A1%EC%8A%A4_%EC%98%A4%EC%86%A13%EA%B3%B5%EC%9E%A5.jpg",
+      "topic": "바이오 의약품과 의료 연구"
+    },
+    "features": {
+      "topic": "직지와 고인쇄박물관",
+      "title": "File:Cheongju City Printing Museum 2.JPG",
+      "caption": "청주고인쇄박물관",
+      "file": "cheongju-features.webp",
+      "author": "hyolee2",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Cheongju_City_Printing_Museum_2.JPG"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "오송과 오창에 있는 일터에는 어떤 기술을 가진 사람이 필요할까요?",
     "무심천이나 상당산성 주변에서는 쉬는 날 어떤 활동을 할 수 있을까요?",
     "연구소와 공장이 가까이 모여 있으면 새로운 제품을 만드는 데 어떤 도움이 될까요?"
+  ],
+  "quiz": [
+    {
+      "question": "청주에서 고속철도로 서울이나 광주 쪽으로 떠나려면 어디로 가면 좋을까요?",
+      "options": [
+        "청주국제공항",
+        "가경동 버스터미널",
+        "오송역"
+      ],
+      "answer": 2,
+      "explanation": "오송역은 경부고속철도와 호남고속철도를 이용할 수 있는 곳이에요."
+    },
+    {
+      "question": "오창에서 전지를 연구하는 기술자가 살펴볼 것은 무엇일까요?",
+      "options": [
+        "충전한 전지가 에너지를 잘 저장하고 안전한지",
+        "금속 활자에 묻힌 먹물의 굵기가 알맞은지",
+        "시내버스의 정류장이 충분히 가까운지"
+      ],
+      "answer": 0,
+      "explanation": "이차전지는 여러 번 충전해서 써요. 기술자는 전지가 에너지를 잘 저장하고 안전한지 시험해요."
+    },
+    {
+      "question": "청주고인쇄박물관에서 직지와 관련해 배울 수 있는 것은 무엇일까요?",
+      "options": [
+        "배에 화물을 싣는 방법",
+        "금속으로 만든 글자를 이용해 책을 찍는 방법",
+        "산에 성벽을 쌓는 방법"
+      ],
+      "answer": 1,
+      "explanation": "직지는 금속 활자로 찍은 책이에요. 박물관에서 옛날에 책을 찍은 방법을 배울 수 있어요."
+    }
   ]
 });

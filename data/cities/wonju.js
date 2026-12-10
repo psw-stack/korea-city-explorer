@@ -19,7 +19,8 @@ registerCity({
       "author": "Trainholic",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Wonju_Station,_202312.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Wonju_Station,_202312.jpg",
+      "topic": "원주역과 중앙선"
     },
     "industry": {
       "title": "File:231226 국민건강보험공단 본부.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "Aspere",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "link": "https://commons.wikimedia.org/wiki/File:231226_%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EA%B3%B5%EB%8B%A8_%EB%B3%B8%EB%B6%80.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:231226_%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EA%B3%B5%EB%8B%A8_%EB%B3%B8%EB%B6%80.jpg",
+      "topic": "건강과 보험 관련 서비스"
+    },
+    "features": {
+      "topic": "치악산",
+      "title": "File:Chiaksan as seen from Birobong Peak.jpg",
+      "caption": "원주 치악산의 숲과 산줄기",
+      "file": "wonju-features.webp",
+      "author": "Ashy Minivet",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "link": "https://commons.wikimedia.org/wiki/File:Chiaksan_as_seen_from_Birobong_Peak.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "원주에서 병원용 기기를 만들거나 시험하려면 어떤 일을 하는 사람이 필요할까요?",
     "산과 문화 시설이 가까운 곳에서 아이들과 어른들이 할 만한 활동은 무엇일까요?",
     "공공기관과 의료기기 회사가 모여 있으면 일터 주변에 어떤 가게나 시설이 생길까요?"
+  ],
+  "quiz": [
+    {
+      "question": "원주에서 강릉선 KTX를 타려면 어느 역을 살펴봐야 할까요?",
+      "options": [
+        "원주역",
+        "춘천역",
+        "만종역"
+      ],
+      "answer": 2,
+      "explanation": "원주역은 중앙선에 있고 만종역에는 강릉선 KTX가 서요."
+    },
+    {
+      "question": "원주의 의료기기 기업에서 제품을 검사하는 까닭은 무엇일까요?",
+      "options": [
+        "몸의 상태를 살피는 장비가 안전하게 작동하는지 확인하려고",
+        "철도에 실을 화물의 무게를 정하려고",
+        "한지에 어떤 색을 낼지 결정하려고"
+      ],
+      "answer": 0,
+      "explanation": "의료기기는 사람의 몸을 살피는 데 쓰여서 제품이 잘 작동하는지 확인해야 해요."
+    },
+    {
+      "question": "원주에서 전통 종이 만드는 일에 쓰이는 것은 무엇일까요?",
+      "options": [
+        "탄소섬유",
+        "닥나무 껍질",
+        "바다의 해조류"
+      ],
+      "answer": 1,
+      "explanation": "닥나무 껍질은 원주의 전통 종이인 한지의 재료예요."
+    }
   ]
 });

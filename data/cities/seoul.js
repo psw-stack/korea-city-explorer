@@ -19,7 +19,8 @@ registerCity({
       "author": "LERK",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Seoul-station-20181122-072342.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Seoul-station-20181122-072342.jpg",
+      "topic": "서울역과 고속철도"
     },
     "industry": {
       "title": "File:Sangam-dong, Mapo-gu, Seoul.jpg",
@@ -28,7 +29,18 @@ registerCity({
       "author": "tataquax",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "link": "https://commons.wikimedia.org/wiki/File:Sangam-dong,_Mapo-gu,_Seoul.jpg"
+      "link": "https://commons.wikimedia.org/wiki/File:Sangam-dong,_Mapo-gu,_Seoul.jpg",
+      "topic": "방송과 영상"
+    },
+    "features": {
+      "topic": "한강과 강변 공원",
+      "title": "File:Hangang Park Overview 201604.jpg",
+      "caption": "한강을 따라 조성된 강변 공원",
+      "file": "seoul-features.webp",
+      "author": "Wpcpey",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Hangang_Park_Overview_201604.jpg"
     }
   },
   "transport": [
@@ -96,5 +108,37 @@ registerCity({
     "상암에서 방송을 만든다면 어떤 일을 하는 사람들과 함께할까요?",
     "한강 주변에 사는 사람은 주말에 어디에서 어떤 활동을 할까요?",
     "서울역과 김포공항이 함께 있다는 점은 먼 곳을 오가는 사람에게 어떤 영향을 줄까요?"
+  ],
+  "quiz": [
+    {
+      "question": "서울역에서 대전이나 부산까지 빠르게 가려면 무엇을 이용하면 좋을까요?",
+      "options": [
+        "시내버스",
+        "KTX",
+        "공항철도"
+      ],
+      "answer": 1,
+      "explanation": "서울역에서 경부선 KTX를 타면 대전과 부산으로 갈 수 있어요."
+    },
+    {
+      "question": "텔레비전 프로그램을 만드는 일을 조사하려면 서울의 어느 곳을 살펴보면 좋을까요?",
+      "options": [
+        "상암 디지털미디어시티",
+        "여의도 금융가",
+        "구로·가산 G밸리"
+      ],
+      "answer": 0,
+      "explanation": "상암 디지털미디어시티에는 방송과 영상 관련 회사가 모여 있어요."
+    },
+    {
+      "question": "서울 사람들이 강가에서 자전거를 타는 모습은 어떤 시설과 관련이 있을까요?",
+      "options": [
+        "경복궁의 넓은 마당",
+        "남산의 전망대",
+        "한강공원의 자전거길"
+      ],
+      "answer": 2,
+      "explanation": "한강공원에는 강을 보며 달릴 수 있는 자전거길이 있어요."
+    }
   ]
 });
