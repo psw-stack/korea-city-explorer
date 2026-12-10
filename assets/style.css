@@ -120,6 +120,8 @@ footer{border-top:1px solid #e1e7dc;background:#f0f2e8}
 .journey-head .icon{color:var(--green);margin-right:2px}
 .journey-card progress{display:block;width:100%;height:12px;margin:13px 0 8px;accent-color:var(--green)}
 .journey-card p{color:var(--muted);margin-bottom:12px;font-size:.94rem}
+.journey-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.journey-reset{min-height:44px;padding:5px 6px;border:0;color:var(--green);background:transparent;text-decoration:underline}
 .city-quiz-link{margin-top:18px}
 .fact.illustrated{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(205px,1fr);gap:16px;align-items:center}
 .sources-disclosure{margin-top:19px;color:var(--muted);font-size:.86rem}
@@ -151,6 +153,11 @@ footer{border-top:1px solid #e1e7dc;background:#f0f2e8}
 .certificate-inner .eyebrow{justify-content:center}
 .certificate-inner h2{font-size:clamp(1.55rem,4vw,2.65rem);letter-spacing:-.07em;line-height:1.35;margin:5px 0 8px}
 .certificate-date{color:#496b57;font-size:.96rem;margin-top:8px}
+.certificate-name-field{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800}
+.certificate-name-field input{min-width:0;width:min(100%,280px);min-height:44px;border:1px solid #c5d6c7;border-radius:9px;padding:7px 10px;background:#fbfdf9;color:var(--ink)}
+.certificate-storage{color:var(--muted);font-size:.87rem;margin:4px 0 12px}
+.certificate-holder{font-size:clamp(1.2rem,3.5vw,2rem);font-weight:800;color:var(--green);overflow-wrap:anywhere;margin-bottom:7px}
+.retry-final{margin-top:10px}
 .certificate-actions{margin:12px 0 6px}
 .copy-fallback{display:grid;gap:4px}
 .copy-fallback textarea{width:100%;font:inherit;color:var(--ink);background:#fff;padding:8px;border:1px solid var(--line)}

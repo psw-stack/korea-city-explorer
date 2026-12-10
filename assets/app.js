@@ -1,5 +1,5 @@
 'use strict';
-const { cities, regions, mapCredit, populationSource, finalQuiz } = window.catalog;
+const { cities, regions, mapCredit, populationSource } = window.catalog;
 const quiz = window.cityQuiz;
 const cityById = new Map(cities.map(city => [city.id, city]));
 const main = document.querySelector('main');
@@ -65,17 +65,20 @@ function mapView(){
 }
 function progressCard(link=true){
  const complete = quiz.completed.size;
+ const goal = quiz.requiredCities;
  return `<section class="journey-card" aria-label="탐구 진행 상황">
-  <div class="journey-head"><h2>${icon('compass')} 나의 도시 탐구</h2><strong>${complete} / ${cities.length}곳</strong></div>
-  <progress max="${cities.length}" value="${complete}" aria-label="도시 퀴즈 완료 수"></progress>
-  <p>${complete===cities.length?'모든 도시의 퀴즈를 마쳤어요.':'도시를 조사하고 세 문제를 풀면 한 곳을 완료해요.'}</p>
-  ${link?'<a class="primary-btn" href="#final">마지막 퀴즈</a>':''}
+  <div class="journey-head"><h2>${icon('compass')} 나의 도시 탐구</h2><strong>${complete}곳 완료</strong></div>
+  <progress max="${goal}" value="${Math.min(complete,goal)}" aria-label="마지막 퀴즈까지 완료한 도시 수"></progress>
+  <p>${quiz.canOpenFinal()?'마지막 퀴즈를 풀 수 있어요.':goal+'곳의 도시 퀴즈를 마치면 마지막 퀴즈가 열려요.'}</p>
+  ${link?`<div class="journey-actions"><a class="primary-btn" href="#final">마지막 퀴즈</a>
+    ${quiz.resume?'<a class="secondary-btn" href="'+esc(quiz.resume)+'">이어서 하기</a>':''}
+    ${quiz.hasProgress()?'<button class="journey-reset" type="button" data-reset>새 탐구 시작</button>':''}</div>`:''}
  </section>`;
 }
 function renderHome(){
  document.title = '우리나라 도시 탐구 여행';
  main.innerHTML = `<div class="wrap home">
- <section class="home-intro"><div><p class="eyebrow">${icon('compass')} 초등 사회 · 다양한 환경과 삶의 모습</p><h1>우리나라 도시<br class="mobile-break"> 탐구 여행<span>.</span></h1><p>지도에서 ${cities.length}개 도시를 살펴보고, 도시마다 세 문제를 풀어 봐요.</p></div>
+ <section class="home-intro"><div><p class="eyebrow">${icon('compass')} 초등 사회 · 다양한 환경과 삶의 모습</p><h1>우리나라 도시<br class="mobile-break"> 탐구 여행<span>.</span></h1><p>지도의 ${cities.length}곳 중 ${quiz.requiredCities}곳의 도시 퀴즈를 마치면 마지막 퀴즈가 열려요.</p></div>
  <a class="intro-link" href="#regions">${icon('grid')} 도시 목록 보기</a></section>
  <div class="home-layout">${mapView()}
  <aside class="side">
@@ -101,6 +104,12 @@ function renderHome(){
   if(matches.length===1)location.hash=matches[0].hash;
   else if(matches.length)matches[0].focus();
   else input.focus();
+ });
+ main.querySelector('[data-reset]')?.addEventListener('click',()=>{
+  if(!window.confirm('이 브라우저에 저장된 탐구 기록과 인증서를 지우고 새로 시작할까요?'))return;
+  quiz.reset();
+  renderHome();
+  main.focus({preventScroll:true});
  });
  const scroller=document.querySelector('.map-scroll');
  scroller.scrollLeft=(scroller.scrollWidth-scroller.clientWidth)/2;
@@ -159,9 +168,15 @@ async function renderCity(city, version, anchor){
  <div class="detail-actions"><a href="#home" class="secondary-btn">${icon('map')} 메인 지도로 돌아가기</a><a href="#regions" class="secondary-btn">${icon('compass')} 다른 도시 탐구하기</a><a href="#final" class="primary-btn">마지막 퀴즈</a></div>
  ${showSources(data)}
  </div></div>`;
- quiz.bind(main.querySelector('.quiz-form'), data.quiz, ()=>{
-  quiz.complete(city.id);
-  main.querySelector('#city-done').hidden = false;
+ const attempt = quiz.cityAttempt(city.id);
+ const quizHref = cityHref(city)+'/city-quiz';
+ if(!quiz.completed.has(city.id))quiz.remember(attempt.answers.some(answer=>answer!==null)||anchor==='city-quiz'?quizHref:cityHref(city));
+ quiz.bind(main.querySelector('.quiz-form'),data.quiz,attempt,{
+  resume:quizHref,
+  onSubmit(){
+   quiz.complete(city.id);
+   main.querySelector('#city-done').hidden = false;
+  }
  });
  if(anchor)document.getElementById(anchor)?.scrollIntoView();
  else {window.scrollTo(0,0);main.focus({preventScroll:true});}
@@ -170,39 +185,58 @@ async function renderCity(city, version, anchor){
  }
 }
 let activeCity = '';
-function renderFinal(){
+async function renderFinal(version,newAttempt=false){
  document.title='마지막 퀴즈 | 우리나라 도시 탐구 여행';
+ const unlocked = quiz.canOpenFinal();
  const pending = cities.filter(city=>!quiz.completed.has(city.id));
  main.innerHTML=`<div class="wrap detail final-page"><div class="final-intro">
   <p class="eyebrow">${icon('compass')} 우리나라 도시 탐구 여행</p>
   <h1>마지막 퀴즈</h1>
-  <p>도시의 자료를 비교하면서 여섯 문제를 풀어요.</p>
+  <p>탐구를 마친 도시에서 풀었던 문제를 다시 풀어 봐요.</p>
  </div>
- ${pending.length ? `<section class="final-pending" aria-labelledby="pending-title">
+ ${unlocked ? '<div id="final-activity"><p role="status">여섯 문제를 불러오고 있어요.</p></div>' : `<section class="final-pending" aria-labelledby="pending-title">
  ${progressCard(false)}
  <h2 id="pending-title">아직 탐구할 도시</h2>
- <p>아래 도시의 자료를 읽고 도시 퀴즈를 마치면 마지막 퀴즈가 열려요.</p>
+ <p>아래 목록에서 ${quiz.requiredCities-quiz.completed.size}곳만 더 탐구하고 도시 퀴즈를 풀어 보세요.</p>
  <div class="city-list">${pending.map(city=>'<a data-region="'+city.region+'" href="'+cityHref(city)+'">'+city.name+'</a>').join('')}</div>
- </section>` : quiz.form(finalQuiz,'마지막 퀴즈 채점하기',esc)}
+ </section>`}
  <div id="certificate-area"></div><div class="detail-actions"><a href="#home" class="secondary-btn">${icon('map')} 탐구 지도로 돌아가기</a></div></div>`;
- if(pending.length)return;
+ if(!unlocked)return;
+ const attempt = quiz.finalAttempt(newAttempt);
+ quiz.remember('#final');
+ const activity = document.getElementById('final-activity');
  const area = document.getElementById('certificate-area');
  const showCertificate = (focus=false)=>{
-  if(!area.firstElementChild) {
    area.innerHTML = quiz.certificateMarkup(esc);
    if(area.firstElementChild)quiz.bindCertificate(area.firstElementChild);
-  }
-  if(focus) {
+   if(!focus)return;
    const heading = area.querySelector('h2');
    heading.focus({preventScroll:true});
    heading.scrollIntoView({block:'center'});
-  }
  };
  showCertificate();
- quiz.bind(main.querySelector('.quiz-form'), finalQuiz, ()=>{
-  quiz.finish();
-  showCertificate(true);
- });
+ try {
+  const questions = await Promise.all(attempt.refs.map(async ({id,index})=>(await loadCity(id)).quiz[index]));
+  if(version!==requestId)return;
+  activity.innerHTML = quiz.form(questions,'마지막 퀴즈 채점하기',esc)
+   + '<button class="secondary-btn retry-final" type="button" '+(attempt.graded?'':'hidden')+'>다른 문제로 다시 풀기</button>';
+  const retry = activity.querySelector('.retry-final');
+  retry.addEventListener('click',()=>{
+   renderFinal(++requestId,true);
+   window.scrollTo(0,0);
+   main.focus({preventScroll:true});
+  });
+  quiz.bind(activity.querySelector('.quiz-form'),questions,attempt,{
+   resume:'#final',
+   onSubmit(){
+    quiz.finish();
+    retry.hidden = false;
+    showCertificate(true);
+   }
+  });
+ }catch{
+  if(version===requestId)activity.innerHTML='<p>문제를 불러오지 못했어요. 페이지를 새로 고쳐 주세요.</p>';
+ }
 }
 function route(){
  const hash=location.hash.slice(1);
@@ -216,7 +250,7 @@ function route(){
  if(city){activeCity=id;renderCity(city,version,anchor);return;}
  activeCity='';
  if(hash==='final'){
-  renderFinal();
+  renderFinal(version);
   window.scrollTo(0,0);
   main.focus({preventScroll:true});
   return;
