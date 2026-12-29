@@ -5,7 +5,7 @@ window.cityQuiz = (() => {
  const legacyKey = 'korea-city-explorer:quiz-v2';
  const padlet = 'https://padlet.com/ai03_3/padlet-s0268rwd1j95pdyqc3ty';
  const knownIds = new Set(window.catalog.cities.map(city => city.id));
- const requiredCities = 10;
+ const requiredCities = 6;
  const questionCount = 6;
 
  function read(storage, storageKey) {
